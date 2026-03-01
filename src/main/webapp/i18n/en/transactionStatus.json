@@ -1,0 +1,11 @@
+{
+  "fintechWalletApp": {
+    "TransactionStatus": {
+      "null": "",
+      "PENDING": "PENDING",
+      "COMPLETED": "COMPLETED",
+      "FAILED": "FAILED",
+      "CANCELLED": "CANCELLED"
+    }
+  }
+}

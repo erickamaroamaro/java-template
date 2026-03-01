@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity TransactionRecord.
+    -->
+    <changeSet id="20260301201404-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="wallet_id"
+                                 baseTableName="transaction_record"
+                                 constraintName="fk_transaction_record__wallet_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="wallet"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="type_id"
+                                 baseTableName="transaction_record"
+                                 constraintName="fk_transaction_record__type_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="transaction_type"
+                                 />
+    </changeSet>
+</databaseChangeLog>

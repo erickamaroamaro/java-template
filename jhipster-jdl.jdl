@@ -1,0 +1,69 @@
+application {
+  config {
+    baseName FintechWallet,
+    applicationType monolith,
+    packageName com.mycompany.wallet,
+    authenticationType jwt,
+    prodDatabaseType postgresql,
+    devDatabaseType h2Disk,
+    buildTool maven,
+    languages [en, pt-br],
+    testFrameworks [junit, gatling]
+  }
+  entities *
+}
+
+/**
+ * Digital Wallet Entities
+ */
+
+entity Wallet {
+    accountNumber String required unique,
+    balance BigDecimal required min(0),
+    currency String required minlength(3) maxlength(3),
+    createdAt Instant required
+}
+
+entity TransactionRecord { // Changed name to avoid conflict with 'Transaction' reserved word
+    transactionId String required,
+    amount BigDecimal required,
+    description String,
+    status TransactionStatus required,
+    timestamp Instant required
+}
+
+enum TransactionStatus {
+    PENDING, COMPLETED, FAILED, CANCELLED
+}
+
+entity TransactionType {
+    name String required,
+    code String required
+}
+
+entity AuditLog {
+    action String required,
+    details String,
+    ipAddress String,
+    timestamp Instant required
+}
+
+// Relationships
+relationship OneToOne {
+    Wallet{user(login)} to User with builtInEntity
+}
+
+relationship ManyToOne {
+    TransactionRecord{wallet(accountNumber)} to Wallet,
+    TransactionRecord{type(name)} to TransactionType
+}
+
+relationship ManyToOne {
+    AuditLog{user(login)} to User with builtInEntity
+}
+
+// Configuration
+dto * with mapstruct
+service * with serviceImpl
+paginate TransactionRecord with pagination
+filter Wallet, TransactionRecord

@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (wallet(); as walletRef) {
+      <div>
+        <h2 data-cy="walletDetailsHeading"><span jhiTranslate="fintechWalletApp.wallet.detail.title">Wallet</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ walletRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.wallet.accountNumber">Account Number</span></dt>
+          <dd>
+            <span>{{ walletRef.accountNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.wallet.balance">Balance</span></dt>
+          <dd>
+            <span>{{ walletRef.balance }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.wallet.currency">Currency</span></dt>
+          <dd>
+            <span>{{ walletRef.currency }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.wallet.createdAt">Created At</span></dt>
+          <dd>
+            <span>{{ walletRef.createdAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.wallet.user">User</span></dt>
+          <dd>
+            <span>{{ walletRef.user?.login }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/wallet', walletRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

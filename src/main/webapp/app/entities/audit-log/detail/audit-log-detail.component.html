@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (auditLog(); as auditLogRef) {
+      <div>
+        <h2 data-cy="auditLogDetailsHeading"><span jhiTranslate="fintechWalletApp.auditLog.detail.title">Audit Log</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ auditLogRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.auditLog.action">Action</span></dt>
+          <dd>
+            <span>{{ auditLogRef.action }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.auditLog.details">Details</span></dt>
+          <dd>
+            <span>{{ auditLogRef.details }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.auditLog.ipAddress">Ip Address</span></dt>
+          <dd>
+            <span>{{ auditLogRef.ipAddress }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.auditLog.timestamp">Timestamp</span></dt>
+          <dd>
+            <span>{{ auditLogRef.timestamp | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.auditLog.user">User</span></dt>
+          <dd>
+            <span>{{ auditLogRef.user?.login }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/audit-log', auditLogRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

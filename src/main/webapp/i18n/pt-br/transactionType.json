@@ -1,0 +1,25 @@
+{
+  "fintechWalletApp": {
+    "transactionType": {
+      "home": {
+        "title": "Transaction Types",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Transaction Type",
+        "createOrEditLabel": "Criar ou editar Transaction Type",
+        "notFound": "Nenhum Transaction Type encontrado"
+      },
+      "created": "Um novo Transaction Type foi criado com o identificador {{ param }}",
+      "updated": "Um Transaction Type foi atualizado com o identificador {{ param }}",
+      "deleted": "Um Transaction Type foi excluído com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir Transaction Type {{ id }}?"
+      },
+      "detail": {
+        "title": "Transaction Type"
+      },
+      "id": "ID",
+      "name": "Name",
+      "code": "Code"
+    }
+  }
+}

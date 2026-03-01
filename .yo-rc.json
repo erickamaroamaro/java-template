@@ -1,0 +1,18 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "FintechWallet",
+    "buildTool": "maven",
+    "devDatabaseType": "h2Disk",
+    "entities": ["Wallet", "TransactionRecord", "TransactionType", "AuditLog"],
+    "jhipsterVersion": "8.11.0",
+    "jwtSecretKey": "NmQ4ZWFlYTI4MmJkMjgxNGZlODgzNDA4YWI5MTk0ZTVlMDFkZTNiNjlkNmU3MGY2OGEwMTcxMTYwZWM1NzlmYWJiNmEzMDM4NWVhMDAxZmUwYzQ3OGE1Yjg4ZDhiNmNlOGFmOTI0YTQ4YmYyNDIxM2QyN2I5NWYzZDllM2FiNWM=",
+    "languages": ["en", "pt-br"],
+    "lastLiquibaseTimestamp": 1772396164000,
+    "nativeLanguage": "en",
+    "packageName": "com.mycompany.wallet",
+    "prodDatabaseType": "postgresql",
+    "testFrameworks": ["junit", "gatling"]
+  }
+}

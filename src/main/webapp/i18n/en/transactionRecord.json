@@ -1,0 +1,30 @@
+{
+  "fintechWalletApp": {
+    "transactionRecord": {
+      "home": {
+        "title": "Transaction Records",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Transaction Record",
+        "createOrEditLabel": "Create or edit a Transaction Record",
+        "notFound": "No Transaction Records found"
+      },
+      "created": "A new Transaction Record is created with identifier {{ param }}",
+      "updated": "A Transaction Record is updated with identifier {{ param }}",
+      "deleted": "A Transaction Record is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Transaction Record {{ id }}?"
+      },
+      "detail": {
+        "title": "Transaction Record"
+      },
+      "id": "ID",
+      "transactionId": "Transaction Id",
+      "amount": "Amount",
+      "description": "Description",
+      "status": "Status",
+      "timestamp": "Timestamp",
+      "wallet": "Wallet",
+      "type": "Type"
+    }
+  }
+}

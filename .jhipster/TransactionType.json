@@ -1,0 +1,23 @@
+{
+  "annotations": {
+    "changelogDate": "20260301201504"
+  },
+  "applications": ["FintechWallet"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "code",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "TransactionType",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

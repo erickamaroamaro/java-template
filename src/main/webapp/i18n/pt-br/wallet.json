@@ -1,0 +1,28 @@
+{
+  "fintechWalletApp": {
+    "wallet": {
+      "home": {
+        "title": "Wallets",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Wallet",
+        "createOrEditLabel": "Criar ou editar Wallet",
+        "notFound": "Nenhum Wallet encontrado"
+      },
+      "created": "Um novo Wallet foi criado com o identificador {{ param }}",
+      "updated": "Um Wallet foi atualizado com o identificador {{ param }}",
+      "deleted": "Um Wallet foi excluído com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir Wallet {{ id }}?"
+      },
+      "detail": {
+        "title": "Wallet"
+      },
+      "id": "ID",
+      "accountNumber": "Account Number",
+      "balance": "Balance",
+      "currency": "Currency",
+      "createdAt": "Created At",
+      "user": "User"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (transactionRecord(); as transactionRecordRef) {
+      <div>
+        <h2 data-cy="transactionRecordDetailsHeading">
+          <span jhiTranslate="fintechWalletApp.transactionRecord.detail.title">Transaction Record</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ transactionRecordRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.transactionRecord.transactionId">Transaction Id</span></dt>
+          <dd>
+            <span>{{ transactionRecordRef.transactionId }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.transactionRecord.amount">Amount</span></dt>
+          <dd>
+            <span>{{ transactionRecordRef.amount }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.transactionRecord.description">Description</span></dt>
+          <dd>
+            <span>{{ transactionRecordRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.transactionRecord.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'fintechWalletApp.TransactionStatus.' + (transactionRecordRef.status ?? 'null')">{{
+              { null: '', PENDING: 'PENDING', COMPLETED: 'COMPLETED', FAILED: 'FAILED', CANCELLED: 'CANCELLED' }[
+                transactionRecordRef.status ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.transactionRecord.timestamp">Timestamp</span></dt>
+          <dd>
+            <span>{{ transactionRecordRef.timestamp | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.transactionRecord.wallet">Wallet</span></dt>
+          <dd>
+            @if (transactionRecord()!.wallet) {
+              <div>
+                <a [routerLink]="['/wallet', transactionRecord()!.wallet?.id, 'view']">{{ transactionRecordRef.wallet?.accountNumber }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="fintechWalletApp.transactionRecord.type">Type</span></dt>
+          <dd>
+            @if (transactionRecord()!.type) {
+              <div>
+                <a [routerLink]="['/transaction-type', transactionRecord()!.type?.id, 'view']">{{ transactionRecordRef.type?.name }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/transaction-record', transactionRecordRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
